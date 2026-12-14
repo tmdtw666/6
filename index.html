@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>Dual Search</title>
+</head>
+<body>
+  <p style="font-family: sans-serif; color: #666;">正在打开 Google 与 Yandex...</p>
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const q = params.get('q');
+    if (q) {
+      const encoded = encodeURIComponent(q);
+      // 1. 新标签页打开 Yandex（需放行弹窗权限）
+      window.open('https://yandex.ru/search/?text=' + encoded, '_blank');
+      // 2. 当前页跳转 Google（兼容浏览器返回键）
+      window.location.replace('https://www.google.com/search?q=' + encoded);
+    }
+  </script>
+</body>
+</html>
